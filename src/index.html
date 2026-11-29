@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Monster Mau: match the colour or the number and be the first monster without cards. A card game for small children, for one to four players.">
+<meta name="theme-color" content="#1c1430">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Monster Mau">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<title>Monster Mau</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="vig"></div>
+<div id="seats" hidden></div>
+<div id="hand" hidden>👆</div>
+<div id="float"></div>
+<div id="pick" hidden><button data-c="0"></button><button data-c="1"></button><button data-c="2"></button><button data-c="3"></button></div>
+<button class="rbtn" id="hPause" aria-label="Pause" hidden>II</button>
+
+<div id="title" class="screen" hidden>
+  <div class="logo" id="tLogo"></div>
+  <div class="tsub" id="tSub"></div>
+  <div class="tbtns">
+    <button class="btn big" id="tPlay"></button>
+    <button class="btn small" id="tSet"></button>
+  </div>
+  <div class="ver" id="tVer"></div>
+</div>
+
+<div id="setup" class="screen dim" hidden>
+  <div class="panel wide pop">
+    <h2 id="uH"></h2>
+    <div id="uSeats"></div>
+    <div id="uModes"></div>
+    <div class="row"><button class="btn" id="uBack"></button><button class="btn big" id="uGo"></button></div>
+  </div>
+</div>
+
+<div id="result" class="screen" hidden>
+  <div class="panel pop">
+    <div class="face" id="rFace"></div>
+    <h2 id="rH"></h2>
+    <div id="rRows"></div>
+    <div class="col">
+      <button class="btn big" id="rAgain"></button>
+      <button class="btn" id="rMenu"></button>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen dim" hidden>
+  <div class="panel">
+    <h2 id="pH"></h2>
+    <div class="col">
+      <button class="btn big" id="pResume"></button>
+      <button class="btn" id="pSet"></button>
+      <button class="btn" id="pQuit"></button>
+    </div>
+    <div class="ver" id="pVer"></div>
+  </div>
+</div>
+
+<div id="settings" class="screen dim" hidden>
+  <div class="panel">
+    <h2 id="sH"></h2>
+    <div id="sList"></div>
+    <div class="row"><button class="btn big" id="sBack"></button></div>
+    <div class="ver" id="sVer"></div>
+  </div>
+</div>
+
+<div id="splash">
+  <div class="sp-in">
+    <div class="sp-mark">✦</div>
+    <div class="sp-name">MOSSBELL</div>
+    <div class="sp-sub" id="spSub"></div>
+    <div class="sp-go" id="spGo">▶</div>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

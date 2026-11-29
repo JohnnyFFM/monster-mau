@@ -1,0 +1,182 @@
+{
+ "en": {
+  "t0": [
+   "Monster Mau! The colourful card game.",
+   "nar"
+  ],
+  "s0": [
+   "Who is playing? Tap the monsters.",
+   "nar"
+  ],
+  "r0": [
+   "Put down a card with the same colour or the same number as the one in the middle. No card fits? Then take one from the pile. Whoever runs out of cards first is the winner!",
+   "nar"
+  ],
+  "u0": [
+   "Shaggy, it is your turn!",
+   "nar"
+  ],
+  "u1": [
+   "Goggle, it is your turn!",
+   "nar"
+  ],
+  "u2": [
+   "Snug, it is your turn!",
+   "nar"
+  ],
+  "u3": [
+   "Fluff, it is your turn!",
+   "nar"
+  ],
+  "d0": [
+   "No card fits. Take one from the pile.",
+   "nar"
+  ],
+  "n0": [
+   "That one does not fit. Look at the colour and the number.",
+   "nar"
+  ],
+  "a_d": [
+   "Take two cards!",
+   "nar"
+  ],
+  "a_s": [
+   "Sleepy head! Miss a turn.",
+   "nar"
+  ],
+  "a_r": [
+   "The other way round!",
+   "nar"
+  ],
+  "a_w": [
+   "A rainbow card! Pick a colour.",
+   "nar"
+  ],
+  "c0": [
+   "Pink!",
+   "nar"
+  ],
+  "c1": [
+   "Yellow!",
+   "nar"
+  ],
+  "c2": [
+   "Green!",
+   "nar"
+  ],
+  "c3": [
+   "Blue!",
+   "nar"
+  ],
+  "l0": [
+   "Last card!",
+   "nar"
+  ],
+  "w0": [
+   "Shaggy wins! Congratulations!",
+   "nar"
+  ],
+  "w1": [
+   "Goggle wins! Congratulations!",
+   "nar"
+  ],
+  "w2": [
+   "Snug wins! Congratulations!",
+   "nar"
+  ],
+  "w3": [
+   "Fluff wins! Congratulations!",
+   "nar"
+  ]
+ },
+ "de": {
+  "t0": [
+   "Monster Mau! Das kunterbunte Kartenspiel.",
+   "nar"
+  ],
+  "s0": [
+   "Wer spielt mit? Tippt auf die Monster.",
+   "nar"
+  ],
+  "r0": [
+   "Lege eine Karte mit der gleichen Farbe oder der gleichen Zahl auf die Karte in der Mitte. Passt keine Karte? Dann zieh eine vom Stapel. Wer zuerst keine Karten mehr hat, gewinnt!",
+   "nar"
+  ],
+  "u0": [
+   "Zottel, du bist dran!",
+   "nar"
+  ],
+  "u1": [
+   "Glubschi, du bist dran!",
+   "nar"
+  ],
+  "u2": [
+   "Knuff, du bist dran!",
+   "nar"
+  ],
+  "u3": [
+   "Flausch, du bist dran!",
+   "nar"
+  ],
+  "d0": [
+   "Keine Karte passt. Zieh eine vom Stapel.",
+   "nar"
+  ],
+  "n0": [
+   "Die passt leider nicht. Schau auf die Farbe und die Zahl.",
+   "nar"
+  ],
+  "a_d": [
+   "Zwei Karten ziehen!",
+   "nar"
+  ],
+  "a_s": [
+   "Schlafmütze! Einmal aussetzen.",
+   "nar"
+  ],
+  "a_r": [
+   "Andersherum!",
+   "nar"
+  ],
+  "a_w": [
+   "Eine Regenbogenkarte! Such dir eine Farbe aus.",
+   "nar"
+  ],
+  "c0": [
+   "Pink!",
+   "nar"
+  ],
+  "c1": [
+   "Gelb!",
+   "nar"
+  ],
+  "c2": [
+   "Grün!",
+   "nar"
+  ],
+  "c3": [
+   "Blau!",
+   "nar"
+  ],
+  "l0": [
+   "Letzte Karte!",
+   "nar"
+  ],
+  "w0": [
+   "Zottel hat gewonnen! Herzlichen Glückwunsch!",
+   "nar"
+  ],
+  "w1": [
+   "Glubschi hat gewonnen! Herzlichen Glückwunsch!",
+   "nar"
+  ],
+  "w2": [
+   "Knuff hat gewonnen! Herzlichen Glückwunsch!",
+   "nar"
+  ],
+  "w3": [
+   "Flausch hat gewonnen! Herzlichen Glückwunsch!",
+   "nar"
+  ]
+ }
+}
