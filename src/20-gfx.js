@@ -88,7 +88,7 @@ function sign(x,kind,cx,cy,r){x.beginPath();
 function rrect(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
 const FONT='"Lilita One","Nunito","Arial Black",sans-serif';
 function drawFace(x,card){
-  const W=280,H=400,wild=card.col===4,col=wild?{c:'#5a3fb0',d:'#2e1c6e'}:COLS[card.col];
+  const W=280,H=400,wished=card.wish!==undefined,wild=card.col===4&&!wished,col=wild?{c:'#5a3fb0',d:'#2e1c6e'}:COLS[wished?card.wish:card.col];
   x.setTransform(1,0,0,1,0,0);x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);
   x.save();rrect(x,15,15,W-30,H-30,30);x.clip();
   if(wild){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#3b2a8a');g.addColorStop(1,'#231552');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -107,6 +107,8 @@ function drawFace(x,card){
   else if(card.v==='r'){ /* two arrows chasing each other */
     for(const pass of [0,1])for(const k of [0,1]){x.save();x.translate(W/2,H/2+6);x.rotate(k*PI+.35);x.strokeStyle=pass?'#fff':col.d;x.fillStyle=pass?'#fff':col.d;x.lineWidth=pass?24:40;x.lineCap='butt';
       x.beginPath();x.arc(0,0,66,PI*.12,PI*.78);x.stroke();const a=PI*.12,ax=Math.cos(a)*66,ay=Math.sin(a)*66,s=pass?34:44;x.translate(ax,ay);x.rotate(a-PI/2);x.beginPath();x.moveTo(-s,6);x.lineTo(s,6);x.lineTo(0,-s*1.25);x.closePath();x.fill();x.restore();}}
+  /* a rainbow card once its colour has been named: the whole card in that colour with its sign, big */
+  if(wished){x.fillStyle=col.d;sign(x,col.s,W/2,H/2+8,122);x.fillStyle='#fff';sign(x,col.s,W/2,H/2+8,102);}
   /* the corners, readable when cards overlap in a fan */
   const cor=typeof card.v==='number'?String(card.v):{d:'+2',s:'z',r:'↻',w:'★'}[card.v];
   for(const k of [0,1]){x.save();x.translate(k?W-50:50,k?H-78:78);if(k)x.rotate(PI);label(cor,0,-18,cor.length>1?44:56);if(!wild){x.fillStyle='#fff';sign(x,col.s,0,28,13);}x.restore();}
@@ -124,8 +126,8 @@ const CW=1.4,CH=2.0;
 const cardGeo=(()=>{const s=new THREE.Shape(),w=CW/2,h=CH/2,r=.15;s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h);
   const g=new THREE.ShapeGeometry(s,6),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w)/CW,(p.getY(i)+h)/CH);return g;})();
 const FACES={};
-function faceEntry(card){const k=card.col+'_'+card.v;let e=FACES[k];if(!e){const c=document.createElement('canvas');c.width=280;c.height=400;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
-  e=FACES[k]={c,t,card:{col:card.col,v:card.v},m:new THREE.MeshStandardMaterial({map:t,roughness:.5}),dim:new THREE.MeshStandardMaterial({map:t,roughness:.5,color:C(0xb9b4cf)})};drawFace(c.getContext('2d'),e.card);}return e;}
+function faceEntry(card){const k=card.col+'_'+card.v+(card.wish===undefined?'':'_'+card.wish);let e=FACES[k];if(!e){const c=document.createElement('canvas');c.width=280;c.height=400;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  e=FACES[k]={c,t,card:{col:card.col,v:card.v,wish:card.wish},m:new THREE.MeshStandardMaterial({map:t,roughness:.5}),dim:new THREE.MeshStandardMaterial({map:t,roughness:.5,color:C(0xb9b4cf)})};drawFace(c.getContext('2d'),e.card);}return e;}
 /* the lettering uses a web font: once it has arrived, the faces are drawn again */
 if(document.fonts&&document.fonts.load)document.fonts.load('40px "Lilita One"').then(()=>{for(const k in FACES){const e=FACES[k];drawFace(e.c.getContext('2d'),e.card);e.t.needsUpdate=true;}}).catch(()=>{});
 const backMat=new THREE.MeshStandardMaterial({map:backTex,roughness:.5});
@@ -137,6 +139,8 @@ function cardSnap(c){c.x=c.tx;c.y=c.ty;c.z=c.tz;c.yaw=c.tyaw;c.flip=c.tflip;c.s=
 function cardUpdate(c,dt){if(c.wait>0){c.wait-=dt;}else{const k=1-Math.exp(-dt*10);c.x=lerp(c.x,c.tx,k);c.y=lerp(c.y,c.ty,k);c.z=lerp(c.z,c.tz,k);c.yaw=lerp(c.yaw,c.tyaw,k);c.flip=lerp(c.flip,c.tflip,k);c.s=lerp(c.s,c.ts,k);}
   const d=Math.hypot(c.tx-c.x,c.tz-c.z);c.g.position.set(c.x,c.y+Math.min(1.9,d*.36),c.z);c.g.rotation.y=c.yaw;c.f.rotation.z=c.flip;c.g.scale.setScalar(c.s);}
 function cardDim(c,on){if(c.dim!==on){c.dim=on;c.face.material=on?c.e.dim:c.e.m;}}
+/* the rainbow card on the pile turns into the colour that was asked for, with a little jump */
+function cardWish(c,i){c.e=faceEntry({col:4,v:'w',wish:i});c.face.material=c.dim?c.e.dim:c.e.m;c.s*=1.4;c.y+=.5;}
 
 /* ---------- the middle of the table: the pile to draw from, the ring that shows which way play goes and which colour is asked for ---------- */
 const DECK=(()=>{const g=new THREE.Group();g.position.set(-1.25,0,0);const box=P(GEO.box,M(0xf4eede,{roughness:.7}),0,0,0,CW,1,CH,g);box.castShadow=true;

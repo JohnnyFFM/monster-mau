@@ -92,8 +92,8 @@ function play(p,c){
 function resolve(p,card){
   if(card.col===4){gs('wild');
     if(!p.hand.length){setColor(0);effects(p,card);}
-    else if(p.human){say('a_w',0);openPicker(p,i=>{setColor(i);say('c'+i,0);burst(PILE_X,.5,0,COLS[i].c,30,5,.5);effects(p,card);});}
-    else after(.7,()=>{const i=RULES.color(p.hand.map(c=>c.card));setColor(i);say('c'+i,0);burst(PILE_X,.5,0,COLS[i].c,30,5,.5);effects(p,card);});}
+    else{const wish=i=>{setColor(i);const c=G.pile[G.pile.length-1];if(c&&c.card===card)cardWish(c,i);say('c'+i,0);burst(PILE_X,.5,0,COLS[i].c,30,5,.5);effects(p,card);};
+      if(p.human){say('a_w',0);openPicker(p,wish);}else after(.7,()=>wish(RULES.color(p.hand.map(c=>c.card))));}}
   else{setColor(card.col);effects(p,card);}
 }
 function effects(p,card){
