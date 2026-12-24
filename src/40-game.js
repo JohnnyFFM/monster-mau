@@ -99,7 +99,7 @@ function resolve(p,card){
 function effects(p,card){
   if(!p.hand.length){win(p);return;}
   const n=G.players.length,v=card.v;let skip=1,wait=.55,spoke=false;
-  if(v==='r'){gs('action');if(n===2)skip=2;else{G.dir=-G.dir;RING.dir=G.dir;}floatText(T.turn,0,1.6,0,'big');say('a_r',0);spoke=true;wait=1.2;}
+  if(v==='r'){gs('action');G.dir=-G.dir;RING.dir=G.dir;if(n===2)skip=2;floatText(T.turn,0,1.6,0,'big');say('a_r',0);spoke=true;wait=1.2;}
   else if(v==='s'||v==='d'){const q=G.players[RULES.step(G.turn,G.dir,n)];if(v==='s')skip=2;wait=1.3;gs(v==='s'?'skip':'action');spoke=true;
     if(v==='s'){q.an.set('zzz');floatText(T.skip,q.pA.x,2.8,q.pA.z,'bad');say('a_s',0);}
     else{q.an.set('sad');floatText(T.draw2,q.pA.x,2.8,q.pA.z,'bad');say('a_d',0);after(.3,()=>give(q));after(.62,()=>give(q));wait=1.5;}}
