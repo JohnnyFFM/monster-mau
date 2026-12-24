@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.1.2',BUILT='2026-12-24 18:08 UTC';
+const VERSION='0.1.3',BUILT='2026-12-24 18:15 UTC';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];

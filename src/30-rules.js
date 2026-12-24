@@ -1,6 +1,6 @@
 /* ---------- the rules, free of graphics so they can be tested with node (test-rules.js) ----------
    A card is {id, col, v}: col 0..3 is a colour, 4 is the rainbow card. v is a number 1..7, or
-   'd' the next player takes two and misses the turn, 's' the next player misses the turn, 'r' play turns round, 'w' rainbow: any time, then name a colour.
+   'd' the next player takes two and then has a normal turn, 's' the next player misses the turn, 'r' play turns round, 'w' rainbow: any time, then name a colour.
    A card fits when it has the colour that is asked for, or the same number or sign as the card on top. */
 const RULES={
   HAND:[5,7],

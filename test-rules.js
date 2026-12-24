@@ -37,7 +37,7 @@ function game(n, level, hand, smart) {
       if (!h.length) { assert.strictEqual(deck.length + pile.length + hands.reduce((s, x) => s + x.length, 0), total, 'cards got lost'); return moves; }
       if (c.v === 'r') { if (n === 2) skip = 2; else dir = -dir; }
       else if (c.v === 's') skip = 2;
-      else if (c.v === 'd') { const t = hands[R.step(turn, dir, n)]; for (let q = 0; q < 2; q++) { const d = draw(); if (d) t.push(d); } skip = 2; }
+      else if (c.v === 'd') { const t = hands[R.step(turn, dir, n)]; for (let q = 0; q < 2; q++) { const d = draw(); if (d) t.push(d); } }
     }
     turn = R.step(turn, dir, n, skip);
   }
