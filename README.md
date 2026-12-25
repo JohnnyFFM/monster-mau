@@ -13,7 +13,7 @@ It can be installed as an app from the browser menu ("Install" / "Add to Home Sc
 - The ring of arrows in the middle shows which way play goes and glows in the colour that is asked for
 - English and German, with spoken lines, so no reading is needed
 
-Settings for parents: five or seven cards to start, how well the computer plays, seating, help, sound, music, voice, language.
+Settings for parents (hold the small gear on the title screen for three seconds): five or seven cards to start, how well the computer plays, seating, help, sound, music, voice, language.
 
 ## Development
 

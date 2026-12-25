@@ -116,3 +116,11 @@ body.icon #vig,body.icon #splash{display:none}
 #pick button:nth-child(1){border-top-left-radius:80%}#pick button:nth-child(2){border-top-right-radius:80%}#pick button:nth-child(3){border-bottom-left-radius:80%}#pick button:nth-child(4){border-bottom-right-radius:80%}
 #pick button:active{transform:scale(.93)}
 #pick canvas{width:52%;height:52%}
+
+/* the way in for parents, as on the KidsPad dashboard: a small pale gear, a tap does nothing, holding it for three seconds fills the ring and opens the settings */
+.hold{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:64px;height:64px;padding:0;border:0;background:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hold svg{display:block;width:100%;height:100%;pointer-events:none}
+.hold .gear{fill:#fff;stroke:#fff;opacity:.45}
+.hold .gear rect{stroke:none}
+.hold .ring{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;opacity:0;transform:rotate(-90deg);transform-origin:50% 50%}
+.hold.on .ring{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 3s linear}

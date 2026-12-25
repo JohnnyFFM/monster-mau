@@ -7,7 +7,7 @@ const click=(id,fn)=>$(id).addEventListener('click',()=>{initAudio();sfx('ui');f
 
 function toTitle(){
   mode='title';MUS.want='title';MUS.soft=1;VO.stop();newGame(true);show('title');logoInto($('tLogo'),'Monster Mau',8);
-  $('tSub').textContent=T.sub;$('tPlay').textContent='▶ '+T.play;$('tSet').textContent='⚙ '+T.parents;$('tVer').textContent='v'+VERSION+(BUILT?'  ·  '+BUILT:'');
+  $('tSub').textContent=T.sub;$('tPlay').textContent='▶ '+T.play;$('tSet').setAttribute('aria-label',T.hold);$('tVer').textContent='v'+VERSION+(BUILT?'  ·  '+BUILT:'');
 }
 function openSetup(){
   mode='setup';show('setup');$('uH').textContent=T.who;$('uBack').textContent=T.back;$('uGo').textContent='▶ '+T.go;
@@ -32,11 +32,10 @@ function showResult(win){
     r.innerHTML='<img class="e" src="'+FACE_URL[p.mi]+'" alt=""><span class="n">'+T.names[p.mi]+'</span><span class="s">'+p.hand.length+' <i></i></span>';rows.append(r);setTimeout(()=>{if(mode==='result')sfx('star',2-Math.min(2,i));},250+i*180);});
   $('rAgain').textContent='▶ '+T.again;$('rMenu').textContent=T.menu;
 }
-function pause(){if(mode!=='play'||!G.on)return;G.paused=true;mode='pause';show('pause');$('pH').textContent=T.paused;$('pResume').textContent='▶ '+T.resume;$('pSet').textContent=T.settings;$('pQuit').textContent=T.quit;$('pVer').textContent='v'+VERSION;if(AC)AC.suspend();}
+function pause(){if(mode!=='play'||!G.on)return;G.paused=true;mode='pause';show('pause');$('pH').textContent=T.paused;$('pResume').textContent='▶ '+T.resume;$('pQuit').textContent=T.quit;$('pVer').textContent='v'+VERSION;if(AC)AC.suspend();}
 function resume(){if(AC)AC.resume();G.paused=false;mode='play';show(null);}
-let setBack='title';
-function openSettings(from){
-  setBack=from;show('settings');$('sH').textContent=T.settings;$('sBack').textContent=T.back;$('sVer').textContent='Monster Mau v'+VERSION+(BUILT?' · '+BUILT:'');const l=$('sList');l.innerHTML='';
+function openSettings(){
+  show('settings');$('sH').textContent=T.settings;$('sBack').textContent=T.back;$('sVer').textContent='Monster Mau v'+VERSION+(BUILT?' · '+BUILT:'');const l=$('sList');l.innerHTML='';
   const row=(label,get,flip)=>{const r=document.createElement('div');r.className='srow';const s=document.createElement('span');s.textContent=label;const b=document.createElement('button');const up=()=>{const v=get();b.textContent=v===true?T.on:v===false?T.off:v;b.className=v===false?'off':'';};b.addEventListener('click',()=>{initAudio();flip();persist();up();sfx('ui');});up();r.append(s,b);l.append(r);};
   row(T.hand,()=>T.hands[SAVE.hand],()=>{SAVE.hand=(SAVE.hand+1)%2;});
   row(T.cpu,()=>T.cpus[SAVE.cpu],()=>{SAVE.cpu=(SAVE.cpu+1)%2;});
@@ -47,15 +46,18 @@ function openSettings(from){
   row(T.voice,()=>SAVE.voice,()=>{SAVE.voice=!SAVE.voice;if(!SAVE.voice)VO.stop();else VO.keep();});
   row(T.lang,()=>LANG==='de'?'Deutsch':'English',()=>{SAVE.lang=LANG==='de'?'en':'de';persist();location.reload();});
 }
-click('tPlay',openSetup);click('tSet',()=>openSettings('title'));
+click('tPlay',openSetup);
+/* the settings are for parents: only holding the gear for three seconds opens them, a tap does nothing */
+{const b=$('tSet');let t=0;const off=()=>{clearTimeout(t);t=0;b.classList.remove('on');};
+  b.addEventListener('pointerdown',()=>{off();b.classList.add('on');t=setTimeout(()=>{off();if(mode==='title'){sfx('ui');openSettings();}},3000);});
+  for(const e of ['pointerup','pointercancel','pointerleave'])b.addEventListener(e,off);}
 click('uBack',()=>{VO.stop();mode='title';show('title');});
 $('uGo').addEventListener('click',()=>{initAudio();sfx('ui');VO.stop();startGame();});
 click('rAgain',()=>{VO.stop();startGame();});click('rMenu',toTitle);
 $('hPause').addEventListener('click',e=>{e.stopPropagation();initAudio();pause();});
 $('pResume').addEventListener('click',()=>{resume();sfx('ui');});
-$('pSet').addEventListener('click',()=>{if(AC)AC.resume();sfx('ui');openSettings('pause');});
 $('pQuit').addEventListener('click',()=>{if(AC)AC.resume();sfx('ui');toTitle();});
-$('sBack').addEventListener('click',()=>{sfx('ui');if(setBack==='pause'){show('pause');if(AC)AC.suspend();}else show('title');});
+$('sBack').addEventListener('click',()=>{sfx('ui');show('title');});
 
 /* ---------- input: every finger counts on its own, so two children can tap at the same moment ---------- */
 window.addEventListener('pointerdown',e=>{initAudio();if(mode==='play'&&e.target===cv)tapAt(e.clientX,e.clientY);});

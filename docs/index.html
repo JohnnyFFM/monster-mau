@@ -136,6 +136,14 @@ body.icon #vig,body.icon #splash{display:none}
 #pick button:active{transform:scale(.93)}
 #pick canvas{width:52%;height:52%}
 
+/* the way in for parents, as on the KidsPad dashboard: a small pale gear, a tap does nothing, holding it for three seconds fills the ring and opens the settings */
+.hold{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:64px;height:64px;padding:0;border:0;background:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hold svg{display:block;width:100%;height:100%;pointer-events:none}
+.hold .gear{fill:#fff;stroke:#fff;opacity:.45}
+.hold .gear rect{stroke:none}
+.hold .ring{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;opacity:0;transform:rotate(-90deg);transform-origin:50% 50%}
+.hold.on .ring{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 3s linear}
+
 </style>
 </head>
 <body>
@@ -152,9 +160,9 @@ body.icon #vig,body.icon #splash{display:none}
   <div class="tsub" id="tSub"></div>
   <div class="tbtns">
     <button class="btn big" id="tPlay"></button>
-    <button class="btn small" id="tSet"></button>
   </div>
   <div class="ver" id="tVer"></div>
+  <button class="hold" id="tSet"><svg viewBox="0 0 64 64"><g class="gear"><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(0 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(45 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(90 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(135 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(180 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(225 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(270 32 32)"/><rect x="29.5" y="14" width="5" height="7" rx="1.5" transform="rotate(315 32 32)"/><circle cx="32" cy="32" r="9" fill="none" stroke-width="5"/></g><circle class="ring" cx="32" cy="32" r="28"/></svg></button>
 </div>
 
 <div id="setup" class="screen dim" hidden>
@@ -183,7 +191,6 @@ body.icon #vig,body.icon #splash{display:none}
     <h2 id="pH"></h2>
     <div class="col">
       <button class="btn big" id="pResume"></button>
-      <button class="btn" id="pSet"></button>
       <button class="btn" id="pQuit"></button>
     </div>
     <div class="ver" id="pVer"></div>
@@ -211,7 +218,7 @@ body.icon #vig,body.icon #splash{display:none}
 <script src="three.min.js"></script>
 <script>
 'use strict';
-const VERSION='0.1.4',BUILT='2026-12-24 18:22 UTC';
+const VERSION='0.1.5',BUILT='2026-12-25 10:31 UTC';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -240,13 +247,13 @@ en:{play:'Play',settings:'Settings',sub:'The colourful card game',back:'Back',ag
   paused:'Pause',resume:'Keep playing',quit:'Stop game',sound:'Sound',music:'Music',voice:'Voice',lang:'Language',on:'On',off:'Off',
   hand:'Cards to start',hands:['Five','Seven'],cpu:'Computer plays',cpus:['Easy','Clever'],seat:'Two children sit',seats:['Side by side','Face to face'],hint:'Show which cards fit',
   names:['Shaggy','Goggle','Snug','Fluff'],wins:'wins!',last:'Last card!',draw2:'+2',skip:'Zzz…',turn:'Other way!',nope:'Does not fit',
-  presentsBy:'presents',tap:'Tap to start',parents:'For parents'},
+  presentsBy:'presents',tap:'Tap to start',hold:'Parents: press and hold for 3 seconds'},
 de:{play:'Spielen',settings:'Einstellungen',sub:'Das kunterbunte Kartenspiel',back:'Zurück',again:'Nochmal',menu:'Menü',go:'Los geht’s!',
   who:'Wer spielt mit?',need2:'Bitte mindestens zwei Spieler',levels:['Nur Zahlen','Mit Aktionskarten'],
   paused:'Pause',resume:'Weiterspielen',quit:'Spiel beenden',sound:'Töne',music:'Musik',voice:'Stimme',lang:'Sprache',on:'An',off:'Aus',
   hand:'Karten am Anfang',hands:['Fünf','Sieben'],cpu:'Computer spielt',cpus:['Einfach','Schlau'],seat:'Zwei Kinder sitzen',seats:['Nebeneinander','Gegenüber'],hint:'Passende Karten zeigen',
   names:['Zottel','Glubschi','Knuff','Flausch'],wins:'gewinnt!',last:'Letzte Karte!',draw2:'+2',skip:'Zzz…',turn:'Andersrum!',nope:'Passt nicht',
-  presentsBy:'präsentiert',tap:'Tippen zum Starten',parents:'Für Eltern'}};
+  presentsBy:'präsentiert',tap:'Tippen zum Starten',hold:'Eltern: 3 Sekunden gedrückt halten'}};
 const T=TXT[LANG];
 /* every spoken line: id -> [text, speaker]. voice-lines.js reads this block (it must stay plain JSON). */
 /*VOICE-START*/
@@ -836,7 +843,7 @@ const click=(id,fn)=>$(id).addEventListener('click',()=>{initAudio();sfx('ui');f
 
 function toTitle(){
   mode='title';MUS.want='title';MUS.soft=1;VO.stop();newGame(true);show('title');logoInto($('tLogo'),'Monster Mau',8);
-  $('tSub').textContent=T.sub;$('tPlay').textContent='▶ '+T.play;$('tSet').textContent='⚙ '+T.parents;$('tVer').textContent='v'+VERSION+(BUILT?'  ·  '+BUILT:'');
+  $('tSub').textContent=T.sub;$('tPlay').textContent='▶ '+T.play;$('tSet').setAttribute('aria-label',T.hold);$('tVer').textContent='v'+VERSION+(BUILT?'  ·  '+BUILT:'');
 }
 function openSetup(){
   mode='setup';show('setup');$('uH').textContent=T.who;$('uBack').textContent=T.back;$('uGo').textContent='▶ '+T.go;
@@ -861,11 +868,10 @@ function showResult(win){
     r.innerHTML='<img class="e" src="'+FACE_URL[p.mi]+'" alt=""><span class="n">'+T.names[p.mi]+'</span><span class="s">'+p.hand.length+' <i></i></span>';rows.append(r);setTimeout(()=>{if(mode==='result')sfx('star',2-Math.min(2,i));},250+i*180);});
   $('rAgain').textContent='▶ '+T.again;$('rMenu').textContent=T.menu;
 }
-function pause(){if(mode!=='play'||!G.on)return;G.paused=true;mode='pause';show('pause');$('pH').textContent=T.paused;$('pResume').textContent='▶ '+T.resume;$('pSet').textContent=T.settings;$('pQuit').textContent=T.quit;$('pVer').textContent='v'+VERSION;if(AC)AC.suspend();}
+function pause(){if(mode!=='play'||!G.on)return;G.paused=true;mode='pause';show('pause');$('pH').textContent=T.paused;$('pResume').textContent='▶ '+T.resume;$('pQuit').textContent=T.quit;$('pVer').textContent='v'+VERSION;if(AC)AC.suspend();}
 function resume(){if(AC)AC.resume();G.paused=false;mode='play';show(null);}
-let setBack='title';
-function openSettings(from){
-  setBack=from;show('settings');$('sH').textContent=T.settings;$('sBack').textContent=T.back;$('sVer').textContent='Monster Mau v'+VERSION+(BUILT?' · '+BUILT:'');const l=$('sList');l.innerHTML='';
+function openSettings(){
+  show('settings');$('sH').textContent=T.settings;$('sBack').textContent=T.back;$('sVer').textContent='Monster Mau v'+VERSION+(BUILT?' · '+BUILT:'');const l=$('sList');l.innerHTML='';
   const row=(label,get,flip)=>{const r=document.createElement('div');r.className='srow';const s=document.createElement('span');s.textContent=label;const b=document.createElement('button');const up=()=>{const v=get();b.textContent=v===true?T.on:v===false?T.off:v;b.className=v===false?'off':'';};b.addEventListener('click',()=>{initAudio();flip();persist();up();sfx('ui');});up();r.append(s,b);l.append(r);};
   row(T.hand,()=>T.hands[SAVE.hand],()=>{SAVE.hand=(SAVE.hand+1)%2;});
   row(T.cpu,()=>T.cpus[SAVE.cpu],()=>{SAVE.cpu=(SAVE.cpu+1)%2;});
@@ -876,15 +882,18 @@ function openSettings(from){
   row(T.voice,()=>SAVE.voice,()=>{SAVE.voice=!SAVE.voice;if(!SAVE.voice)VO.stop();else VO.keep();});
   row(T.lang,()=>LANG==='de'?'Deutsch':'English',()=>{SAVE.lang=LANG==='de'?'en':'de';persist();location.reload();});
 }
-click('tPlay',openSetup);click('tSet',()=>openSettings('title'));
+click('tPlay',openSetup);
+/* the settings are for parents: only holding the gear for three seconds opens them, a tap does nothing */
+{const b=$('tSet');let t=0;const off=()=>{clearTimeout(t);t=0;b.classList.remove('on');};
+  b.addEventListener('pointerdown',()=>{off();b.classList.add('on');t=setTimeout(()=>{off();if(mode==='title'){sfx('ui');openSettings();}},3000);});
+  for(const e of ['pointerup','pointercancel','pointerleave'])b.addEventListener(e,off);}
 click('uBack',()=>{VO.stop();mode='title';show('title');});
 $('uGo').addEventListener('click',()=>{initAudio();sfx('ui');VO.stop();startGame();});
 click('rAgain',()=>{VO.stop();startGame();});click('rMenu',toTitle);
 $('hPause').addEventListener('click',e=>{e.stopPropagation();initAudio();pause();});
 $('pResume').addEventListener('click',()=>{resume();sfx('ui');});
-$('pSet').addEventListener('click',()=>{if(AC)AC.resume();sfx('ui');openSettings('pause');});
 $('pQuit').addEventListener('click',()=>{if(AC)AC.resume();sfx('ui');toTitle();});
-$('sBack').addEventListener('click',()=>{sfx('ui');if(setBack==='pause'){show('pause');if(AC)AC.suspend();}else show('title');});
+$('sBack').addEventListener('click',()=>{sfx('ui');show('title');});
 
 /* ---------- input: every finger counts on its own, so two children can tap at the same moment ---------- */
 window.addEventListener('pointerdown',e=>{initAudio();if(mode==='play'&&e.target===cv)tapAt(e.clientX,e.clientY);});
